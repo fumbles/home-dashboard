@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+
+if [ "${1:-}" = "--prune" ]; then
+  exec sh prune.sh
+fi
+
 sh ../setup.sh
 
 render() {

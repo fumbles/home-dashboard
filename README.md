@@ -65,6 +65,12 @@ Reload the console after the operator finishes updating and select **Home Dashbo
 
 The plugin renders directly in the console with isolated styles. It uses the local `web/apps.js` and `web/jokes.json` and bundles the layout and behavior from `web-example/`. To rebuild after editing the plugin or its shared layout, run `npm ci` and `npm run build` inside `plugin/`. The install uses the checked-in bundle.
 
+### Clean up old ConfigMaps
+
+After a rollout, run `plugin/install.sh --prune` from the repository root. This requires `jq` and works with either deployment mode. It lists unused dashboard ConfigMaps in the current cluster's `home-dashboard` namespace. Press Enter to keep everything or type `yes` to delete the listed versions.
+
+The cleanup checks workload and pod references, including the Deployment's two retained ReplicaSets for rollback. It checks the list again before deleting and stops if the list changed. ConfigMaps for the cluster's CA certificates are outside the cleanup scope.
+
 ## Edit launchers
 
 Edit `web/apps.js`. Each entry accepts `name`, `url`, `category`, `glyph`, `color`, and `description`. Supported colors are `blue`, `red`, `orange`, `yellow`, `green`, `cyan`, and `purple`.
