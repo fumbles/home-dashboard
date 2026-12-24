@@ -1,15 +1,15 @@
-(() => {
-  "use strict";
+"use strict";
 
-  const apps = window.DASHBOARD_APPS || [];
+function mountDashboard(root, apps, assetPath = "") {
+  const scope = root === document.documentElement ? document : root;
+  const events = new AbortController();
   const state = { category: "All", query: "", favorites: new Set(readJson("homelab-demo-favorites", [])) };
-  const root = document.documentElement;
-  const grid = document.querySelector("#app-grid");
-  const filters = document.querySelector("#filters");
-  const search = document.querySelector("#search-input");
-  const emptyState = document.querySelector("#empty-state");
-  const sectionTitle = document.querySelector("#section-title");
-  const resultCount = document.querySelector("#result-count");
+  const grid = scope.querySelector("#app-grid");
+  const filters = scope.querySelector("#filters");
+  const search = scope.querySelector("#search-input");
+  const emptyState = scope.querySelector("#empty-state");
+  const sectionTitle = scope.querySelector("#section-title");
+  const resultCount = scope.querySelector("#result-count");
   const categories = ["All", "Favorites", ...new Set(apps.map((app) => app.category))];
 
   function readJson(key, fallback) {
@@ -74,20 +74,22 @@
   function setTheme(theme) {
     root.dataset.theme = theme;
     localStorage.setItem("homelab-demo-theme", theme);
-    document.querySelector("meta[name='theme-color']").content = theme === "dark" ? "#161616" : "#ffffff";
+    if (scope === document) {
+      document.querySelector("meta[name='theme-color']").content = theme === "dark" ? "#161616" : "#ffffff";
+    }
   }
 
   async function loadJokes() {
     try {
-      const response = await fetch("jokes.json");
+      const response = await fetch(assetPath + "jokes.json", { signal: events.signal });
       if (!response.ok) return;
       const data = await response.json();
       const jokes = data.filter((joke) => typeof joke.setup === "string" && typeof joke.punchline === "string");
       if (!jokes.length) return;
 
-      const setup = document.querySelector("#joke-setup");
-      const punchline = document.querySelector("#joke-punchline");
-      const button = document.querySelector("#joke-refresh");
+      const setup = scope.querySelector("#joke-setup");
+      const punchline = scope.querySelector("#joke-punchline");
+      const button = scope.querySelector("#joke-refresh");
       let previous = sessionStorage.getItem("homelab-demo-last-joke");
 
       function showJoke() {
@@ -110,18 +112,25 @@
 
   const savedTheme = localStorage.getItem("homelab-demo-theme");
   setTheme(savedTheme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
-  document.querySelector("#theme-toggle").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+  scope.querySelector("#theme-toggle").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
   search.addEventListener("input", (event) => { state.query = event.target.value; render(); });
-  document.querySelector("#clear-search").addEventListener("click", () => { search.value = ""; state.query = ""; search.focus(); render(); });
-  document.addEventListener("keydown", (event) => {
-    if ((event.key === "/" && document.activeElement !== search) || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")) {
+  scope.querySelector("#clear-search").addEventListener("click", () => { search.value = ""; state.query = ""; search.focus(); render(); });
+  scope.addEventListener("keydown", (event) => {
+    if ((event.key === "/" && !search.matches(":focus")) || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")) {
       event.preventDefault(); search.focus();
     }
-    if (event.key === "Escape" && document.activeElement === search) { search.value = ""; state.query = ""; search.blur(); render(); }
-  });
+    if (event.key === "Escape" && search.matches(":focus")) { search.value = ""; state.query = ""; search.blur(); render(); }
+  }, { signal: events.signal });
 
-  document.querySelector("#app-count").textContent = apps.length;
-  document.querySelector("#category-count").textContent = categories.length - 2;
+  scope.querySelector("#app-count").textContent = apps.length;
+  scope.querySelector("#category-count").textContent = categories.length - 2;
   render();
   loadJokes();
-})();
+  return () => events.abort();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = mountDashboard;
+} else {
+  mountDashboard(document.documentElement, window.DASHBOARD_APPS || []);
+}

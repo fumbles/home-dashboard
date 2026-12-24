@@ -6,6 +6,7 @@ process.env.NODE_ENV = "production";
 webpack({
   mode: "production",
   entry: {},
+  module: { rules: [{ test: /\.(html|css)$/, type: "asset/source" }] },
   output: { clean: true },
   plugins: [new ConsoleRemotePlugin()],
 }, (error, stats) => {

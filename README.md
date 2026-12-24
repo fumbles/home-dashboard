@@ -21,7 +21,9 @@ Open <http://localhost:8080>.
 
 The dashboard and console plugin both serve the same launchers. Keep the files in `web/` under trusted administrator control because their JavaScript runs on the console origin when the plugin is enabled.
 
-For the standalone dashboard, run from the repository root:
+### Standalone dashboard
+
+Run these commands from the repository root. Each line is a separate step.
 
 ```sh
 sh setup.sh
@@ -29,18 +31,39 @@ oc apply -k .
 oc -n home-dashboard get route home-dashboard
 ```
 
+1. `sh setup.sh` creates missing local files from the examples and preserves existing copies.
+2. `oc apply -k .` uses Kustomize to generate ConfigMaps from your site and nginx configuration, then applies them with the namespace, Deployment, Service, and Route to the current cluster.
+3. `oc -n home-dashboard get route home-dashboard` prints the hostname. Open it over HTTPS.
+
 ### Optional console plugin
 
-For OpenShift 4.22 or later, use the plugin installer instead of the standalone command. It requires cluster administrator permissions and enables **Home Dashboard** in the Administrator navigation for the cluster. Reload the console after the console operator finishes updating.
+On OpenShift 4.22 or later, the installer deploys both the standalone site and the console plugin. Run it from the repository root. Both commands run `setup.sh` first, so either can create missing local copies of `web/` and `route.yaml`.
+
+#### 1. Preview the manifests locally (optional)
 
 ```sh
-sh plugin/install.sh --render
-sh plugin/install.sh
+plugin/install.sh --render
 ```
 
-Both commands run `setup.sh` first. The first previews the dashboard manifests locally. The second applies them, waits for the pod and its service-serving certificate, registers the ConsolePlugin, and adds it to the enabled plugins list. Use the same installer for subsequent updates. The plugin uses the existing nginx pod and a separate HTTPS service.
+Kustomize combines the dashboard manifests with the plugin bundle, HTTPS Service, and Deployment changes. The script prints the resulting YAML to your terminal and exits without contacting the cluster. The output includes your launcher URLs and other site content. The installer applies the separate `ConsolePlugin` resource only during installation.
 
-To rebuild the bundled console code after editing `plugin/Dashboard.js` or `plugin/console-extensions.json`, run `npm ci` and `npm run build` inside `plugin/`. The install uses the checked-in bundle.
+#### 2. Install or update the dashboard and plugin
+
+Check the destination with `oc config current-context`. This step requires cluster administrator permissions and enables **Home Dashboard** cluster-wide.
+
+```sh
+plugin/install.sh
+```
+
+1. Renders the manifests again from your current files and applies them with `oc apply -f -`. You can run this command without previewing first.
+2. Adds a second Service, `home-dashboard-console`, which requests a TLS certificate from OpenShift and sends HTTPS traffic to port 8443 on the existing nginx pod.
+3. Waits up to 180 seconds for the dashboard Deployment to become ready. The pod needs the certificate Secret to start.
+4. Applies `plugin/consoleplugin.yaml` to register the plugin and point the console at the HTTPS Service.
+5. Adds `home-dashboard` to the console operator’s enabled plugin list, preserving other entries. If it’s already enabled, the script skips this change.
+
+Reload the console after the operator finishes updating and select **Home Dashboard** in the Administrator sidebar. After editing `web/apps.js` or `web/jokes.json`, rerun `plugin/install.sh`. Changed content generates a new ConfigMap name and triggers a rollout. Older ConfigMaps remain until you remove them.
+
+The plugin renders directly in the console with isolated styles. It uses the local `web/apps.js` and `web/jokes.json` and bundles the layout and behavior from `web-example/`. To rebuild after editing the plugin or its shared layout, run `npm ci` and `npm run build` inside `plugin/`. The install uses the checked-in bundle.
 
 ## Edit launchers
 

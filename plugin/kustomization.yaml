@@ -11,5 +11,5 @@ configMapGenerator:
     files:
       - dist/plugin-manifest.json
       - dist/exposed-Dashboard.js
-      - dist/plugin-entry.b8bf53c5f07a5aa9f5ae.min.js
+      - dist/plugin-entry.d1c6cfba038057b00887.min.js
       - console.conf
