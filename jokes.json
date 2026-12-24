@@ -193,5 +193,18 @@
   {"category":"support","setup":"The customer changed nothing.","punchline":"Nothing now runs on a different subnet."},
   {"category":"support","setup":"The case was closed as resolved.","punchline":"It’s back with a little hat and a new number."},
   {"category":"support","setup":"The bridge call has 37 people.","punchline":"The one with access is at lunch."},
-  {"category":"support","setup":"I asked for a maintenance window.","punchline":"They offered me a Tuesday in 2029."}
+  {"category":"support","setup":"I asked for a maintenance window.","punchline":"They offered me a Tuesday in 2029."},
+
+  {"category":"big-potato","setup":"Yelena: One node down. Small potato.","punchline":"Peter: It’s a single-node cluster."},
+  {"category":"big-potato","setup":"Peter: The API server is down.","punchline":"Yelena: Yes, that’s more your area."},
+  {"category":"big-potato","setup":"Yelena: One pod? That’s baby potato.","punchline":"Peter: It’s the only etcd pod left."},
+  {"category":"big-potato","setup":"Peter: It’s the fourth outage this month.","punchline":"Yelena: You’re counting? That’s cute."},
+  {"category":"big-potato","setup":"Yelena: We’re on the big potato team.","punchline":"Peter: So you’re the escalation manager?"},
+  {"category":"big-potato","setup":"Peter: Something keeps undoing my fix.","punchline":"Yelena: A demon or an Operator?"},
+  {"category":"big-potato","setup":"Yelena: Is it mind control?","punchline":"Peter: I think it’s GitOps."},
+  {"category":"big-potato","setup":"Peter: They all searched for V-Max.","punchline":"Yelena: Did you check the storage class?"},
+  {"category":"big-potato","setup":"Yelena: Why are you whispering?","punchline":"Peter: The customer just joined the call."},
+  {"category":"big-potato","setup":"Yelena: You do little web things, yes?","punchline":"Peter: I’m a little busy. Ingress is down."},
+  {"category":"big-potato","setup":"Yelena: This is baby potato stuff.","punchline":"Peter: Then why is the VP on the bridge?"},
+  {"category":"big-potato","setup":"Peter: I fixed the small potato.","punchline":"Yelena: Good. Now do the other 46 clusters."}
 ]
