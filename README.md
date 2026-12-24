@@ -61,9 +61,9 @@ plugin/install.sh
 4. Applies `plugin/consoleplugin.yaml` to register the plugin and point the console at the HTTPS Service.
 5. Adds `home-dashboard` to the console operator’s enabled plugin list, preserving other entries. If it’s already enabled, the script skips this change.
 
-Reload the console after the operator finishes updating and select **Home Dashboard** in the Administrator sidebar. After editing `web/apps.js` or `web/jokes.json`, rerun `plugin/install.sh`. Changed content generates a new ConfigMap name and triggers a rollout. Older ConfigMaps remain until you remove them.
+Reload the console after the operator finishes updating and select **Home Dashboard** in the Administrator sidebar. After editing `web/apps.js` or the root `jokes.json`, rerun `plugin/install.sh`. Changed content generates a new ConfigMap name and triggers a rollout. Older ConfigMaps remain until you remove them.
 
-The plugin renders directly in the console with isolated styles. It uses the local `web/apps.js` and `web/jokes.json` and bundles the layout and behavior from `web-example/`. To rebuild after editing the plugin or its shared layout, run `npm ci` and `npm run build` inside `plugin/`. The install uses the checked-in bundle.
+The plugin renders directly in the console with isolated styles. It uses the local `web/apps.js` and the tracked `jokes.json` and bundles the layout and behavior from `web-example/`. To rebuild after editing the plugin or its shared layout, run `npm ci` and `npm run build` inside `plugin/`. The install uses the checked-in bundle.
 
 ### Clean up old ConfigMaps
 
@@ -77,4 +77,6 @@ Edit `web/apps.js`. Each entry accepts `name`, `url`, `category`, `glyph`, `colo
 
 ## Edit headline jokes
 
-Edit `web/jokes.json`. Each joke has a `category`, `setup`, and `punchline`. The dashboard chooses a random joke on each page load and when the Another joke button is clicked, avoiding immediate repeats within the tab.
+Edit `jokes.json` at the repository root. Each joke has a `category`, `setup`, and `punchline`. The dashboard chooses a random joke on each page load and when the Another joke button is clicked, avoiding immediate repeats within the tab.
+
+Both deployment modes serve the tracked file at `jokes.json`. If you customized an older `web/jokes.json`, merge your additions into the root file before deploying. The installer leaves that local copy alone. To publish changes, rerun `oc apply -k .` for the standalone dashboard or `plugin/install.sh` for the console plugin. Joke edits require no plugin rebuild.

@@ -15,7 +15,7 @@ Open http://localhost:8080. A static web server is required to load the JSON jok
 ## Customize
 
 - Edit `apps.js` to change launchers and categories.
-- Edit `jokes.json` to add or remove jokes.
-- Upload the contents of this directory to any static web host to share the demo.
+- Edit `../jokes.json` to add or remove jokes. The demo links to that shared file.
+- To share the demo, copy the directory with `cp -RL web-example demo` from the repository root. This includes a regular copy of the joke library. Upload the contents of `demo/` to your static web host.
 
 The Private tab is a visibility filter for example entries.

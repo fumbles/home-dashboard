@@ -15,7 +15,7 @@ configMapGenerator:
       - web/styles.css
       - web/apps.js
       - web/app.js
-      - web/jokes.json
+      - jokes.json
       - web/favicon.svg
   - name: home-dashboard-nginx
     files:
