@@ -69,7 +69,7 @@ The plugin renders directly in the console with isolated styles. It uses the loc
 
 After a rollout, run `plugin/install.sh --prune` from the repository root. This requires `jq` and works with either deployment mode. It lists unused dashboard ConfigMaps in the current cluster's `home-dashboard` namespace. Press Enter to keep everything or type `yes` to delete the listed versions.
 
-The cleanup checks workload and pod references, including the Deployment's two retained ReplicaSets for rollback. It checks the list again before deleting and stops if the list changed. ConfigMaps for the cluster's CA certificates are outside the cleanup scope.
+The Deployment uses `revisionHistoryLimit: 1` to retain one previous ReplicaSet for rollback. The report shows which ConfigMaps the current and previous revisions need. After OpenShift removes older ReplicaSets, run `plugin/install.sh --prune` to remove unused versions. The script warns about missing rollback ConfigMaps, rechecks candidates before deletion, and skips cluster CA certificates.
 
 ## Edit launchers
 
