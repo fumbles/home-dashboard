@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import mountDashboard from "../web-example/app.js";
 import page from "../web-example/index.html";
 import styles from "../web-example/styles.css";
+import consoleStyles from "./console.css";
 
 const assets = "/api/plugins/home-dashboard/dashboard/";
 let launcherRequest;
@@ -47,7 +48,8 @@ export function Dashboard() {
       root.querySelector(".brand").textContent = "Home Dashboard";
       root.querySelector(".topbar-link")?.remove();
       const sheet = new CSSStyleSheet();
-      sheet.replaceSync(styles.replaceAll(":root", ".dashboard").replace("body {", ".dashboard {"));
+      const baseStyles = styles.replaceAll(":root", ".dashboard").replace("body {", ".dashboard {");
+      sheet.replaceSync(baseStyles + "\n" + consoleStyles);
       shadow.adoptedStyleSheets = [sheet];
       shadow.replaceChildren(root);
       dispose = mountDashboard(root, apps, assets);

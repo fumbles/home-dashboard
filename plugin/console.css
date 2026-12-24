@@ -1,0 +1,61 @@
+.dashboard {
+  container-type: inline-size;
+}
+
+.hero {
+  min-height: 0;
+  padding: 1.5rem 2rem 1rem;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.eyebrow { margin-bottom: .65rem; }
+h1 {
+  max-width: none;
+  font-size: clamp(1.75rem, 3.2cqw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.joke-refresh { margin-top: .4rem; padding: .4rem 0; }
+.hero-stats { min-width: 17rem; box-shadow: none; }
+.hero-stats div { min-height: 4.5rem; padding: .65rem .85rem; }
+.hero-stats strong { font-size: 1.25rem; }
+
+.workspace { padding: 0 2rem 2rem; }
+.search { height: 3rem; flex-basis: 20rem; }
+.filters button { padding: 0 .8rem; }
+.result-line { min-height: 3.5rem; padding-bottom: .65rem; }
+.result-line h2 { font-size: 1.2rem; }
+
+.app-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+.app-card { min-height: 6.5rem; }
+.card-link {
+  padding: .85rem;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 1rem;
+  gap: .65rem;
+}
+.app-icon { width: 2.25rem; height: 2.25rem; }
+.app-copy { gap: .35rem; }
+.app-copy strong { font-size: .9375rem; }
+.favorite { right: .3rem; bottom: .25rem; }
+
+@container (min-width: 56rem) {
+  .hero { flex-direction: row; }
+  .hero-stats { align-self: center; }
+}
+
+@container (max-width: 56rem) {
+  .hero { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .hero-stats { min-width: 0; }
+  .controls { flex-direction: column; margin: 0; padding: 0; }
+  .search { flex-basis: 3rem; }
+  .filters { height: 3rem; }
+}
+
+@container (max-width: 36rem) {
+  .hero, .workspace { padding-inline: 1rem; }
+  .app-grid { grid-template-columns: 1fr; }
+  .favorite { opacity: 1; }
+}

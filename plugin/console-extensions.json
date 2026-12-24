@@ -15,7 +15,8 @@
       "id": "home-dashboard",
       "name": "Home Dashboard",
       "href": "/home-dashboard",
-      "perspective": "admin"
+      "perspective": "admin",
+      "insertAfter": "home"
     }
   }
 ]
