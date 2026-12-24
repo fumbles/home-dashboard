@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#161616" />
+    <meta name="description" content="A lightweight homelab dashboard demo." />
+    <title>Homelab Home — Demo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="apps.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app-grid">Skip to applications</a>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Homelab Home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>homelab</span>
+        <span class="brand-product">home</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="topbar-link">Demo</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg class="theme-sun" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 10a6 6 0 1 0 6 6 6.007 6.007 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4 4.005 4.005 0 0 1-4 4ZM15 2h2v4h-2zm0 24h2v4h-2zM2 15h4v2H2zm24 0h4v2h-4zM5.393 6.808l1.414-1.414 2.828 2.828-1.414 1.414zm16.97 16.97 1.414-1.414 2.828 2.828-1.414 1.414zM5.393 25.192l2.828-2.828 1.414 1.414-2.828 2.828zm16.97-16.97 2.828-2.828 1.414 1.414-2.828 2.828z"/></svg>
+          <svg class="theme-moon" viewBox="0 0 32 32" aria-hidden="true"><path d="M13.502 5.414a11 11 0 0 0 13.084 13.084A11 11 0 1 1 13.502 5.414ZM12.03 8.069a9 9 0 1 0 11.9 11.9A13 13 0 0 1 12.03 8.069Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> HOMELAB LAUNCHPAD</p>
+          <h1 id="page-title"><span id="joke-setup">It works on my machine.</span><br /><span id="joke-punchline">This is my machine.</span></h1>
+          <button class="joke-refresh" id="joke-refresh" type="button" hidden>↻ Another joke</button>
+        </div>
+        <div class="hero-stats" aria-label="Dashboard summary">
+          <div><strong id="app-count">0</strong><span>services</span></div>
+          <div><strong id="category-count">0</strong><span>collections</span></div>
+          <div><strong>⌘ K</strong><span>quick find</span></div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Applications">
+        <div class="controls">
+          <label class="search" for="search-input">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m29 27.586-7.552-7.552a11.018 11.018 0 1 0-1.414 1.414L27.586 29ZM4 13a9 9 0 1 1 9 9 9.01 9.01 0 0 1-9-9Z"/></svg>
+            <input id="search-input" type="search" autocomplete="off" placeholder="Find a service…" />
+            <kbd>/</kbd>
+          </label>
+          <nav class="filters" id="filters" aria-label="Filter applications"></nav>
+        </div>
+
+        <div class="result-line" aria-live="polite">
+          <h2 id="section-title">All services</h2>
+          <span id="result-count"></span>
+        </div>
+        <div class="app-grid" id="app-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>∅</span>
+          <h2>No services found</h2>
+          <p>Try another name or collection.</p>
+          <button id="clear-search" type="button">Clear search</button>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>homelab home · demo</span><span>Static by design · demo launchers</span></footer>
+  </body>
+</html>
