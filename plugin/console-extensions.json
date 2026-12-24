@@ -1,0 +1,21 @@
+[
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/home-dashboard",
+      "component": {
+        "$codeRef": "Dashboard.Dashboard"
+      }
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "home-dashboard",
+      "name": "Home Dashboard",
+      "href": "/home-dashboard",
+      "perspective": "admin"
+    }
+  }
+]

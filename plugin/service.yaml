@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-dashboard-console
+  annotations:
+    service.beta.openshift.io/serving-cert-secret-name: home-dashboard-console-tls
+spec:
+  selector:
+    app.kubernetes.io/name: home-dashboard
+  ports:
+    - name: https
+      port: 443
+      targetPort: 8443

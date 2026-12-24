@@ -1,0 +1,13 @@
+apiVersion: console.openshift.io/v1
+kind: ConsolePlugin
+metadata:
+  name: home-dashboard
+spec:
+  displayName: Home Dashboard
+  backend:
+    type: Service
+    service:
+      name: home-dashboard-console
+      namespace: home-dashboard
+      port: 443
+      basePath: /
