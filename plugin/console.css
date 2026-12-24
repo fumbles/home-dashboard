@@ -23,7 +23,7 @@ h1 {
 
 .workspace { padding: 0 2rem 2rem; }
 .search { height: 3rem; flex-basis: 20rem; }
-.filters button { padding: 0 .8rem; }
+.filters button { min-height: 3rem; padding: 0 .8rem; }
 .result-line { min-height: 3.5rem; padding-bottom: .65rem; }
 .result-line h2 { font-size: 1.2rem; }
 
@@ -51,7 +51,7 @@ h1 {
   .hero-stats { min-width: 0; }
   .controls { flex-direction: column; margin: 0; padding: 0; }
   .search { flex-basis: 3rem; }
-  .filters { height: 3rem; }
+  .filters { flex-basis: auto; }
 }
 
 @container (max-width: 36rem) {
